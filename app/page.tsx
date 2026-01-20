@@ -400,12 +400,12 @@ export default function VisualGraderPro() {
         </div>
 
         {/* Results Panel */}
-        <div style={{ backgroundColor: '#18181b', border: '1px solid #27272a', borderRadius: '16px', padding: '16px' }}>
-          <h2 style={{ fontSize: '14px', fontWeight: '600', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span style={{ width: '24px', height: '24px', backgroundColor: 'rgba(249,115,22,0.2)', borderRadius: '6px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '12px' }}>📈</span>
+        <div style={{ backgroundColor: '#18181b', border: '1px solid #27272a', borderRadius: '16px', padding: '20px' }}>
+          <h2 style={{ fontSize: '18px', fontWeight: '600', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <span style={{ width: '28px', height: '28px', backgroundColor: 'rgba(249,115,22,0.2)', borderRadius: '6px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '14px' }}>📈</span>
             Резултати
             {analysisResults && (
-              <span style={{ marginLeft: 'auto', fontSize: '9px', backgroundColor: '#27272a', padding: '2px 6px', borderRadius: '100px', color: '#71717a' }}>
+              <span style={{ marginLeft: 'auto', fontSize: '12px', backgroundColor: '#27272a', padding: '4px 10px', borderRadius: '100px', color: '#a1a1aa' }}>
                 {platforms.find(p => p.id === analysisResults.platform)?.icon} {platforms.find(p => p.id === analysisResults.platform)?.label}
               </span>
             )}
@@ -413,13 +413,13 @@ export default function VisualGraderPro() {
 
           {!analysisResults ? (
             <div style={{ textAlign: 'center', padding: '40px 16px', color: '#71717a' }}>
-              <div style={{ fontSize: '28px', marginBottom: '8px', opacity: 0.5 }}>🎯</div>
-              <div style={{ fontSize: '11px' }}>Качи изображение и анализирай</div>
+              <div style={{ fontSize: '32px', marginBottom: '10px', opacity: 0.5 }}>🎯</div>
+              <div style={{ fontSize: '14px' }}>Качи изображение и анализирай</div>
             </div>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               {analysisResults.platformNote && (
-                <div style={{ padding: '8px', backgroundColor: 'rgba(59,130,246,0.1)', border: '1px solid rgba(59,130,246,0.3)', borderRadius: '8px', fontSize: '9px', color: '#93c5fd' }}>
+                <div style={{ padding: '12px', backgroundColor: 'rgba(59,130,246,0.1)', border: '1px solid rgba(59,130,246,0.3)', borderRadius: '10px', fontSize: '13px', color: '#93c5fd', lineHeight: '1.5' }}>
                   💡 {analysisResults.platformNote}
                 </div>
               )}
@@ -431,29 +431,29 @@ export default function VisualGraderPro() {
                 <div style={{ fontSize: '9px', color: '#71717a', textTransform: 'uppercase', letterSpacing: '1px', marginTop: '4px' }}>от 100</div>
               </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', maxHeight: '240px', overflowY: 'auto' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 {Object.entries(analysisResults.subscores).map(([key, data]) => {
                   const percentage = (data.score / data.max) * 100;
                   return (
-                    <div key={key} style={{ padding: '8px', backgroundColor: '#27272a', borderRadius: '8px' }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                        <div style={{ fontSize: '10px', fontWeight: '500' }}>{data.label}</div>
-                        <div style={{ fontSize: '10px', fontFamily: 'monospace', fontWeight: '600' }}>{data.score}/{data.max}</div>
+                    <div key={key} style={{ padding: '12px', backgroundColor: '#27272a', borderRadius: '10px' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
+                        <div style={{ fontSize: '14px', fontWeight: '600' }}>{data.label}</div>
+                        <div style={{ fontSize: '14px', fontFamily: 'monospace', fontWeight: '700', color: getBarColor(percentage) }}>{data.score}/{data.max}</div>
                       </div>
-                      <div style={{ height: '4px', backgroundColor: '#3f3f46', borderRadius: '2px', overflow: 'hidden' }}>
-                        <div style={{ height: '100%', borderRadius: '2px', backgroundColor: getBarColor(percentage), width: `${percentage}%`, transition: 'width 0.5s' }} />
+                      <div style={{ height: '6px', backgroundColor: '#3f3f46', borderRadius: '3px', overflow: 'hidden' }}>
+                        <div style={{ height: '100%', borderRadius: '3px', backgroundColor: getBarColor(percentage), width: `${percentage}%`, transition: 'width 0.5s' }} />
                       </div>
-                      {data.reason && <div style={{ fontSize: '8px', color: '#71717a', marginTop: '4px' }}>{data.reason}</div>}
+                      {data.reason && <div style={{ fontSize: '12px', color: '#a1a1aa', marginTop: '8px', lineHeight: '1.5' }}>{data.reason}</div>}
                     </div>
                   );
                 })}
               </div>
 
               {analysisResults.hardFails?.length > 0 && (
-                <div style={{ paddingTop: '8px', borderTop: '1px solid #3f3f46' }}>
-                  <div style={{ fontSize: '9px', fontWeight: '600', color: '#ef4444', marginBottom: '6px' }}>⛔ Критични проблеми</div>
+                <div style={{ paddingTop: '12px', borderTop: '1px solid #3f3f46' }}>
+                  <div style={{ fontSize: '14px', fontWeight: '600', color: '#ef4444', marginBottom: '10px' }}>⛔ Критични проблеми</div>
                   {analysisResults.hardFails.map((fail, i) => (
-                    <div key={i} style={{ padding: '6px', backgroundColor: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.3)', borderRadius: '6px', fontSize: '9px', marginBottom: '4px' }}>
+                    <div key={i} style={{ padding: '10px', backgroundColor: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.3)', borderRadius: '8px', fontSize: '13px', marginBottom: '8px', lineHeight: '1.5' }}>
                       {fail}
                     </div>
                   ))}
@@ -464,50 +464,50 @@ export default function VisualGraderPro() {
         </div>
 
         {/* Recommendations Panel */}
-        <div style={{ backgroundColor: '#18181b', border: '1px solid #27272a', borderRadius: '16px', padding: '16px' }}>
-          <h2 style={{ fontSize: '14px', fontWeight: '600', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span style={{ width: '24px', height: '24px', backgroundColor: 'rgba(168,85,247,0.2)', borderRadius: '6px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '12px' }}>✨</span>
+        <div style={{ backgroundColor: '#18181b', border: '1px solid #27272a', borderRadius: '16px', padding: '20px' }}>
+          <h2 style={{ fontSize: '18px', fontWeight: '600', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <span style={{ width: '28px', height: '28px', backgroundColor: 'rgba(168,85,247,0.2)', borderRadius: '6px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '14px' }}>✨</span>
             Препоръки
           </h2>
 
           {!analysisResults ? (
             <div style={{ textAlign: 'center', padding: '40px 16px', color: '#71717a' }}>
-              <div style={{ fontSize: '28px', marginBottom: '8px', opacity: 0.5 }}>💡</div>
-              <div style={{ fontSize: '11px' }}>Първо анализирай визията</div>
+              <div style={{ fontSize: '32px', marginBottom: '10px', opacity: 0.5 }}>💡</div>
+              <div style={{ fontSize: '14px' }}>Първо анализирай визията</div>
             </div>
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', maxHeight: '350px', overflowY: 'auto' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
               {analysisResults.recommendations.map((rec, index) => (
                 <div
                   key={index}
                   onClick={() => toggleRecommendation(index)}
                   style={{
-                    padding: '8px',
-                    borderRadius: '8px',
+                    padding: '12px',
+                    borderRadius: '10px',
                     cursor: 'pointer',
                     display: 'flex',
-                    gap: '8px',
+                    gap: '10px',
                     backgroundColor: selectedRecommendations.has(index) ? 'rgba(168,85,247,0.2)' : '#27272a',
                     border: selectedRecommendations.has(index) ? '1px solid #a855f7' : '1px solid #3f3f46'
                   }}
                 >
                   <div style={{
-                    width: '14px',
-                    height: '14px',
-                    borderRadius: '4px',
+                    width: '20px',
+                    height: '20px',
+                    borderRadius: '5px',
                     flexShrink: 0,
                     marginTop: '2px',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    fontSize: '8px',
+                    fontSize: '12px',
                     backgroundColor: selectedRecommendations.has(index) ? '#a855f7' : 'transparent',
                     border: selectedRecommendations.has(index) ? '1px solid #a855f7' : '1px solid #52525b',
                     color: 'white'
                   }}>
                     {selectedRecommendations.has(index) && '✓'}
                   </div>
-                  <div style={{ fontSize: '10px', lineHeight: '1.4' }}>{rec}</div>
+                  <div style={{ fontSize: '14px', lineHeight: '1.6' }}>{rec}</div>
                 </div>
               ))}
             </div>
